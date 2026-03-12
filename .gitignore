@@ -2,5 +2,5 @@
 .build
 DerivedData
 .derived-data
-*.xcworkspace/xcuserdata
-*.xcodeproj/xcuserdata
+**/xcuserdata/
+**/xcuserdata/**

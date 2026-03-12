@@ -1,14 +1,30 @@
-# VisionKit Scanner Demo
+# SitePilot QR (VisionKit + SwiftUI)
 
-A minimal SwiftUI iOS app that demonstrates **VisionKit** live scanning using `DataScannerViewController`.
+A product-style iOS app that turns a scanned **job-site QR code** into immediate operational actions.
 
-## What it demonstrates
+## Product goal
 
-- Live camera-based scanning for QR and barcode content.
-- Handling scanner availability and runtime errors.
-- Displaying newly recognized values in a simple SwiftUI list.
+Move teams from scan-only behavior to **scan -> context -> action -> logged outcome**:
 
-## Apple documentation used
+- Scan a site QR.
+- Auto-load site/zone/task/safety context.
+- Trigger actions: crew check-in, safety audit, issue report, task close.
+- Track activity feed and productivity metrics.
+
+## Architecture (MVVM)
+
+- `Sources/Models`: domain models (`JobSitePayload`, `JobSiteAction`, metrics/logs)
+- `Sources/Services`: QR parsing/resolution (`QRCodeResolver`)
+- `Sources/ViewModels`: app state + action orchestration (`JobSiteScannerViewModel`)
+- `Sources/Views`: composable UI cards/components + scanner surface
+
+## Supported QR payload formats
+
+- Pipe format: `SITE:NYC-014|ZONE:A3|TASK:Panel Inspection|PRIORITY:HIGH|SAFETY:Harness required`
+- URL query: `https://ops.example.com/site?site=NYC-014&zone=A3&task=Panel%20Inspection&priority=high`
+- JSON: `{"site":"NYC-014","zone":"A3","task":"Panel Inspection","priority":"high","safety":"Harness required"}`
+
+## Apple docs used
 
 - https://developer.apple.com/documentation/visionkit
 - https://developer.apple.com/documentation/visionkit/datascannerviewcontroller
@@ -16,5 +32,5 @@ A minimal SwiftUI iOS app that demonstrates **VisionKit** live scanning using `D
 
 ## Run notes
 
-- `DataScannerViewController` requires a supported physical device.
-- The app shows a fallback message when scanner support is unavailable (for example in Simulator).
+- `DataScannerViewController` requires a supported physical iPhone/iPad.
+- Simulator will show fallback messaging where live camera scanning is unavailable.

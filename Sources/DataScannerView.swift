@@ -3,11 +3,11 @@ import VisionKit
 
 @available(iOS 16.0, *)
 struct DataScannerView: UIViewControllerRepresentable {
-    @Binding var scannedValues: [String]
-    @Binding var errorMessage: String?
+    let onCodeScanned: (String) -> Void
+    let onError: (String) -> Void
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(scannedValues: $scannedValues, errorMessage: $errorMessage)
+        Coordinator(onCodeScanned: onCodeScanned, onError: onError)
     }
 
     func makeUIViewController(context: Context) -> DataScannerViewController {
@@ -20,34 +20,41 @@ struct DataScannerView: UIViewControllerRepresentable {
             isGuidanceEnabled: true,
             isHighlightingEnabled: true
         )
+
         scanner.delegate = context.coordinator
 
         do {
             try scanner.startScanning()
         } catch {
-            context.coordinator.errorMessage = "Unable to start scanner: \(error.localizedDescription)"
+            context.coordinator.onError("Unable to start scanner: \(error.localizedDescription)")
         }
 
         return scanner
     }
 
     func updateUIViewController(_ uiViewController: DataScannerViewController, context: Context) {
-        if !uiViewController.isScanning {
-            do {
-                try uiViewController.startScanning()
-            } catch {
-                context.coordinator.errorMessage = "Unable to resume scanner: \(error.localizedDescription)"
-            }
+        guard !uiViewController.isScanning else {
+            return
+        }
+
+        do {
+            try uiViewController.startScanning()
+        } catch {
+            context.coordinator.onError("Unable to resume scanner: \(error.localizedDescription)")
         }
     }
 
-    final class Coordinator: NSObject, DataScannerViewControllerDelegate {
-        @Binding var scannedValues: [String]
-        @Binding var errorMessage: String?
+    static func dismantleUIViewController(_ uiViewController: DataScannerViewController, coordinator: Coordinator) {
+        uiViewController.stopScanning()
+    }
 
-        init(scannedValues: Binding<[String]>, errorMessage: Binding<String?>) {
-            _scannedValues = scannedValues
-            _errorMessage = errorMessage
+    final class Coordinator: NSObject, DataScannerViewControllerDelegate {
+        let onCodeScanned: (String) -> Void
+        let onError: (String) -> Void
+
+        init(onCodeScanned: @escaping (String) -> Void, onError: @escaping (String) -> Void) {
+            self.onCodeScanned = onCodeScanned
+            self.onError = onError
         }
 
         func dataScanner(
@@ -56,14 +63,12 @@ struct DataScannerView: UIViewControllerRepresentable {
             allItems: [RecognizedItem]
         ) {
             for item in addedItems {
-                switch item {
-                case .barcode(let barcode):
-                    let raw = barcode.payloadStringValue ?? barcode.observation.symbology.rawValue
-                    if !raw.isEmpty, !scannedValues.contains(raw) {
-                        scannedValues.insert(raw, at: 0)
+                guard case .barcode(let barcode) = item else { continue }
+                let value = barcode.payloadStringValue ?? ""
+                if !value.isEmpty {
+                    DispatchQueue.main.async {
+                        self.onCodeScanned(value)
                     }
-                default:
-                    continue
                 }
             }
         }
@@ -72,7 +77,9 @@ struct DataScannerView: UIViewControllerRepresentable {
             _ dataScanner: DataScannerViewController,
             becameUnavailableWithError error: DataScannerViewController.ScanningUnavailable
         ) {
-            errorMessage = "Scanner unavailable: \(error.localizedDescription)"
+            DispatchQueue.main.async {
+                self.onError("Scanner unavailable: \(error.localizedDescription)")
+            }
         }
     }
 }

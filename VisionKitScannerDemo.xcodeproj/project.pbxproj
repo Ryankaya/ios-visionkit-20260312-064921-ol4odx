@@ -8,14 +8,24 @@
 
 /* Begin PBXBuildFile section */
 		17F038B45849ADA94920E3AC /* VisionKitScannerDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E39125AF6D9215672CA448 /* VisionKitScannerDemoApp.swift */; };
+		1B8B2A858C548C425F9029A0 /* MetricChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 810E624C4183B937CB1B33A4 /* MetricChip.swift */; };
 		32D89B47A0C128D1FB91E181 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1D1A313E3E4DCC188EC5DF1 /* ContentView.swift */; };
+		6767CF9A9F25FFF2E021E58C /* JobSiteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0124B0DAF69AB3E39EC008ED /* JobSiteModels.swift */; };
+		92267905EF0E64D9331EE012 /* QRCodeResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26097AA309D03145809E6A85 /* QRCodeResolver.swift */; };
+		BE19623D2AAF62A871B90812 /* JobSiteScannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E4EFE2CBEB1D8C1D4084E67 /* JobSiteScannerViewModel.swift */; };
+		DB654E39529078A3F673C75F /* QuickActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31477087006CB292E272A7D8 /* QuickActionButton.swift */; };
 		DC4D2070523B576E74306030 /* DataScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AA7A5D5BBA9857CA67B722C /* DataScannerView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0124B0DAF69AB3E39EC008ED /* JobSiteModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSiteModels.swift; sourceTree = "<group>"; };
+		1E4EFE2CBEB1D8C1D4084E67 /* JobSiteScannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobSiteScannerViewModel.swift; sourceTree = "<group>"; };
+		26097AA309D03145809E6A85 /* QRCodeResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeResolver.swift; sourceTree = "<group>"; };
+		31477087006CB292E272A7D8 /* QuickActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActionButton.swift; sourceTree = "<group>"; };
 		3AA7A5D5BBA9857CA67B722C /* DataScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataScannerView.swift; sourceTree = "<group>"; };
 		75E39125AF6D9215672CA448 /* VisionKitScannerDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionKitScannerDemoApp.swift; sourceTree = "<group>"; };
 		7D68903B7D8BC8B424483B73 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		810E624C4183B937CB1B33A4 /* MetricChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricChip.swift; sourceTree = "<group>"; };
 		A1D1A313E3E4DCC188EC5DF1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		CBA65DB9A2A203D24B68A345 /* VisionKitScannerDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VisionKitScannerDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -28,6 +38,10 @@
 				3AA7A5D5BBA9857CA67B722C /* DataScannerView.swift */,
 				7D68903B7D8BC8B424483B73 /* Info.plist */,
 				75E39125AF6D9215672CA448 /* VisionKitScannerDemoApp.swift */,
+				8AA89B51B9D9537CB4C49E17 /* Models */,
+				FED670423938A6284D265A7A /* Services */,
+				BE81064FDCDDCD115F24887E /* ViewModels */,
+				F6E1DF3D8C17E1C947078F30 /* Views */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -40,12 +54,53 @@
 			);
 			sourceTree = "<group>";
 		};
+		74315FED52A9D471887D2B2B /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				810E624C4183B937CB1B33A4 /* MetricChip.swift */,
+				31477087006CB292E272A7D8 /* QuickActionButton.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		8AA89B51B9D9537CB4C49E17 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0124B0DAF69AB3E39EC008ED /* JobSiteModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BE81064FDCDDCD115F24887E /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				1E4EFE2CBEB1D8C1D4084E67 /* JobSiteScannerViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		F6E1DF3D8C17E1C947078F30 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				74315FED52A9D471887D2B2B /* Components */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		F8BBD5EB425DE570EA1A2359 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				CBA65DB9A2A203D24B68A345 /* VisionKitScannerDemo.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		FED670423938A6284D265A7A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				26097AA309D03145809E6A85 /* QRCodeResolver.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -103,6 +158,11 @@
 			files = (
 				32D89B47A0C128D1FB91E181 /* ContentView.swift in Sources */,
 				DC4D2070523B576E74306030 /* DataScannerView.swift in Sources */,
+				6767CF9A9F25FFF2E021E58C /* JobSiteModels.swift in Sources */,
+				BE19623D2AAF62A871B90812 /* JobSiteScannerViewModel.swift in Sources */,
+				1B8B2A858C548C425F9029A0 /* MetricChip.swift in Sources */,
+				92267905EF0E64D9331EE012 /* QRCodeResolver.swift in Sources */,
+				DB654E39529078A3F673C75F /* QuickActionButton.swift in Sources */,
 				17F038B45849ADA94920E3AC /* VisionKitScannerDemoApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
